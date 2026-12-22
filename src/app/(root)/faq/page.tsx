@@ -32,7 +32,7 @@ const faq = [
 	{
 		title: 'Does Costellar guarantee certain numbers/targets?',
 		description:
-			'No, obviously we aim for the best website we can but your how well your business, service, and advertisement is, all compose the actual traction to the website. We purely provide the website: not advertisements, not social media marketing, no other services.',
+			'No, obviously we aim for the best website we can, but traction depends on how well your business, service, and advertisement is. We purely provide the website: not advertisements, not social media marketing, no other services.',
 	},
 ];
 

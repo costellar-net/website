@@ -470,7 +470,7 @@ const Page: React.FC = () => {
 				<p className='mt-5 text-dark-900/70 dark:text-highlight-900 leading-tight'>
 					We believe in transparency and flexibility. You are never locked in and have full control over your website. Still
 					have questions?{' '}
-					<Anchor openInNew href='/features'>
+					<Anchor openInNew href='/faq'>
 						Read our FAQ here
 					</Anchor>
 					.
