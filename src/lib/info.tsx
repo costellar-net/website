@@ -68,7 +68,7 @@ export const info: Info = {
 	copyright: (
 		<div className='flex items-center gap-1 text-sm'>
 			<TbCopyright />
-			<p>2025 Costellar</p>
+			<p>2026 Costellar</p>
 		</div>
 	),
 	logo_src: '/costellar_logo.svg',
@@ -132,5 +132,5 @@ export const info: Info = {
 	contact: {
 		email: 'contact@costellar.net',
 	},
-	last_update: new Date(2025, 2, 11),
+	last_update: new Date(2026, 2, 11),
 };

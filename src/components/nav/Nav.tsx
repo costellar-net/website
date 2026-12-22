@@ -11,10 +11,17 @@ import Tooltip from '../ui/Tooltip';
 import { TbMenu2, TbX } from 'react-icons/tb';
 import { useHotkeys } from '@mantine/hooks';
 import clsx from 'clsx';
+import { usePathname } from 'next/navigation';
+import { useMotionValueEvent, useScroll } from 'motion/react';
 
 const Nav: React.FC = () => {
 	const [open, setOpen] = useState<boolean>(false);
 	const { setScrollLocked } = useContext(CostellarContext);
+	const home = usePathname() === '/';
+	const [scrolled, setScrolled] = useState(false);
+	const { scrollY } = useScroll();
+
+	useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > window.innerHeight * 0.75));
 
 	useEffect(() => setScrollLocked(open), [open]);
 	useHotkeys([['escape', () => setOpen(false)]]);
@@ -25,7 +32,9 @@ const Nav: React.FC = () => {
 				<Hamburger open={open} setOpen={setOpen} />
 				<div
 					className={clsx(
-						'flex justify-between items-center mx-[5vw] xl:mx-[20vw] px-5 py-3 transition-all  rounded-3xl relative',
+						'flex justify-between items-center px-5 py-3 transition-all rounded-3xl relative',
+						home ? 'mx-[max(0px,calc(6vw-1.5rem))]' : 'mx-[5vw] xl:mx-[20vw]',
+						home && scrolled && !open && 'mt-2 bg-[#060507]/80 backdrop-blur-lg',
 						!open && 'hover:bg-black/30 hover:backdrop-blur-sm'
 					)}>
 					<Link
@@ -76,7 +85,7 @@ const Nav: React.FC = () => {
 					</Link>
 
 					<div className='flex gap-3'>
-						<Anchor href='/quote' variant='Filled' className='max-sm:hidden'>
+						<Anchor href='/quote' variant='Filled' className='max-sm:hidden!'>
 							Free Quote
 						</Anchor>
 						<Tooltip label={open ? 'Close Menu' : 'Open Menu'} delay={0}>
